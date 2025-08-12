@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketMate - Connect Farmers & Buyers</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>MarketMate</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <div class="mobile-close-btn" id="mobile-close">
+                    <i class="fas fa-times"></i>
+                </div>
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#locations" class="nav-link">Locations</a>
+                <a href="#farmers" class="nav-link">Farmers</a>
+                <a href="#about" class="nav-link">About</a>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="registerBtn">Register</button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Fresh From Ghanaian Farms</h1>
+            <p>Connect directly with local farmers across Ghana and get fresh, quality produce delivered to your doorstep</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large">Start Shopping</button>
+                <button class="btn btn-outline btn-large">Become a Farmer</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glass-card">
+                <i class="fas fa-seedling"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Widget -->
+    <section class="weather-section">
+        <div class="container">
+            <div class="weather-widget glass-card">
+                <h3><i class="fas fa-cloud-sun"></i> Accra Weather</h3>
+                <div id="weather-info">
+                    <div class="weather-loading">Loading weather...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>Fresh Products</h2>
+            <div class="search-filters glass-card">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="tubers">Tubers</option>
+                        <option value="grains">Grains</option>
+                        <option value="legumes">Legumes</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="cash_crops">Cash Crops</option>
+                        <option value="vegetables">Vegetables</option>
+                    </select>
+                    <select id="locationFilter">
+                        <option value="">All Locations</option>
+                    </select>
+                    <select id="priceFilter">
+                        <option value="">All Prices</option>
+                        <option value="0-15">₵0 - ₵15</option>
+                        <option value="15-30">₵15 - ₵30</option>
+                        <option value="30-50">₵30 - ₵50</option>
+                        <option value="50+">₵50+</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="locations-section">
+        <div class="container">
+            <h2>Ghanaian Farming Regions</h2>
+            <div class="locations-grid">
+                <div class="location-card glass-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Ashanti Region</h3>
+                    <p>Major producer of yams, cassava, and plantains</p>
+                    <div class="location-stats">
+                        <span><i class="fas fa-leaf"></i> 15+ Farmers</span>
+                        <span><i class="fas fa-boxes"></i> 50+ Products</span>
+                    </div>
+                </div>
+                <div class="location-card glass-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Northern Region</h3>
+                    <p>Known for maize, groundnuts, and rice farming</p>
+                    <div class="location-stats">
+                        <span><i class="fas fa-leaf"></i> 12+ Farmers</span>
+                        <span><i class="fas fa-boxes"></i> 40+ Products</span>
+                    </div>
+                </div>
+                <div class="location-card glass-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Central Region</h3>
+                    <p>Famous for cocoa, plantains, and vegetables</p>
+                    <div class="location-stats">
+                        <span><i class="fas fa-leaf"></i> 10+ Farmers</span>
+                        <span><i class="fas fa-boxes"></i> 35+ Products</span>
+                    </div>
+                </div>
+                <div class="location-card glass-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Eastern Region</h3>
+                    <p>Leading producer of palm oil and citrus fruits</p>
+                    <div class="location-stats">
+                        <span><i class="fas fa-leaf"></i> 8+ Farmers</span>
+                        <span><i class="fas fa-boxes"></i> 30+ Products</span>
+                    </div>
+                </div>
+                <div class="location-card glass-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Western Region</h3>
+                    <p>Major cocoa and rubber farming area</p>
+                    <div class="location-stats">
+                        <span><i class="fas fa-leaf"></i> 6+ Farmers</span>
+                        <span><i class="fas fa-boxes"></i> 25+ Products</span>
+                    </div>
+                </div>
+                <div class="location-card glass-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Volta Region</h3>
+                    <p>Known for rice, cassava, and vegetable farming</p>
+                    <div class="location-stats">
+                        <span><i class="fas fa-leaf"></i> 7+ Farmers</span>
+                        <span><i class="fas fa-boxes"></i> 28+ Products</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmers Section -->
+    <section id="farmers" class="farmers-section">
+        <div class="container">
+            <h2>Our Verified Farmers</h2>
+            <div class="farmers-grid" id="farmersGrid">
+                <!-- Farmers will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About MarketMate</h2>
+            <div class="about-content glass-card">
+                <div class="about-text">
+                    <h3>Connecting Ghanaian Farmers with Buyers</h3>
+                    <p>MarketMate is a digital platform designed to solve agricultural challenges in Ghana by connecting local farmers directly with buyers. Our mission is to eliminate middlemen, reduce post-harvest losses, and improve farmers' income through direct market access.</p>
+                    
+                    <h4>Our Vision</h4>
+                    <p>To become Ghana's leading digital agricultural marketplace, empowering farmers with technology and connecting them to wider markets.</p>
+                    
+                    <h4>Key Benefits</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Direct farmer-buyer connections</li>
+                        <li><i class="fas fa-check"></i> Reduced post-harvest losses</li>
+                        <li><i class="fas fa-check"></i> Better prices for farmers</li>
+                        <li><i class="fas fa-check"></i> Fresh produce for consumers</li>
+                        <li><i class="fas fa-check"></i> Local economic development</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Farmers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Regions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Customers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmer Dashboard Section -->
+    <section id="dashboard" class="dashboard-section" style="display: none;">
+        <div class="container">
+            <h2>Farmer Dashboard</h2>
+            <div class="dashboard-content">
+                <div class="dashboard-stats glass-card">
+                    <h3>Your Farm Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-boxes"></i>
+                            <div class="stat-number" id="totalProducts">0</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div class="stat-number" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div class="stat-number" id="totalRevenue">₵0.00</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <div class="stat-number" id="farmerRating">0.0</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="add-product-section glass-card">
+                    <h3>Add New Product</h3>
+                    <form id="addProductForm" class="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="tubers">Tubers</option>
+                                    <option value="grains">Grains</option>
+                                    <option value="legumes">Legumes</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="cash_crops">Cash Crops</option>
+                                    <option value="vegetables">Vegetables</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price (₵)</label>
+                                <input type="number" id="productPrice" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                <input type="number" id="productQuantity" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit</label>
+                                <select id="productUnit" required>
+                                    <option value="kg">Kilogram (kg)</option>
+                                    <option value="g">Gram (g)</option>
+                                    <option value="pieces">Pieces</option>
+                                    <option value="bunches">Bunches</option>
+                                    <option value="bags">Bags</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="productDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Product Image</label>
+                            <input type="file" id="productImage" accept="image/*" required>
+                            <small style="color: #666; font-size: 0.85rem; margin-top: 0.3rem; display: block;">Upload a clear image of your product (JPG, PNG, GIF)</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                </div>
+                
+                <div class="my-products-section glass-card">
+                    <h3>My Products</h3>
+                    <div class="products-grid" id="myProductsGrid">
+                        <!-- Farmer's products will be displayed here -->
+                    </div>
+                </div>
+                
+                <div class="orders-section glass-card">
+                    <h3>Recent Orders & Sales</h3>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Section -->
+    <section id="cart" class="cart-section" style="display: none;">
+        <div class="container">
+            <h2>Buyer Dashboard</h2>
+            
+            <!-- Browse Products Section -->
+            <div class="browse-products-section glass-card">
+                <h3>Browse Available Products</h3>
+                <div class="products-grid" id="buyerProductsGrid">
+                    <!-- Available products will be displayed here with Add to Cart buttons -->
+                </div>
+            </div>
+            
+            <!-- Shopping Cart Section -->
+            <div class="cart-content glass-card">
+                <h3>Shopping Cart</h3>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be displayed here -->
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <h3>Total: ₵<span id="cartTotal">0.00</span></h3>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="checkout()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modals -->
+    <div id="authModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select id="loginUserType" required>
+                        <option value="">Select User Type</option>
+                        <option value="buyer">Buyer</option>
+                        <option value="farmer">Farmer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number or Email</label>
+                    <input type="text" id="loginEmail" placeholder="Enter your phone or email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 15px;">Sign In</button>
+                <div class="demo-section">
+                    <p class="demo-text">Demo Mode - Quick Test:</p>
+                    <button type="button" class="btn btn-outline demo-btn" onclick="loginAsDemo('farmer')">Login as Farmer</button>
+                    <button type="button" class="btn btn-outline demo-btn" onclick="loginAsDemo('buyer')">Login as Buyer</button>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select id="registerUserType" required>
+                        <option value="">Select User Type</option>
+                        <option value="buyer">Buyer</option>
+                        <option value="farmer">Farmer</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="registerPhone" placeholder="+233 XX XXX XXXX" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email address">
+                    <small style="color: #666; font-size: 0.85rem; margin-top: 0.3rem; display: block;">Optional for farmers</small>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+                
+                <div class="form-group farmer-fields" style="display: none;">
+                    <label>Farm Location</label>
+                    <input type="text" id="farmLocation" placeholder="Enter your farm location (e.g., Accra, Kumasi)">
+                    <label>Farm Description</label>
+                    <textarea id="farmDescription" placeholder="Describe your farm, products, and farming experience"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 15px;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close">&times;</span>
+            <div id="productDetails">
+                <!-- Product details will be loaded here -->
+            </div> 
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
